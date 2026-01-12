@@ -1,0 +1,80 @@
+---
+title: "Lab1_Vignette"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Lab1_Vignette}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 8,
+  fig.height = 5,
+  out.width = "80%"
+)
+```
+
+```{r setup}
+library(Lab1KorbDSA5403)
+library(IntegralOfDensity)
+library(RunningProportion)
+```
+
+# Overview
+
+This vignette demonstrates the two core pedagogical functions utilized in this package:
+
+- *runningprop()* — a simulation-based illustration of the Law of Large Numbers
+- *integralBayes()* — a numerical Riemann-sum visualization of a probability density
+
+A Shiny application is also included to allow user interactive exploration of the density integral.
+
+# Running Proportion Function
+
+The *runningprop()* function simulates repeated coin flips and plots the running proportion of heads on a logarithmic x‑axis. This visualization highlights how empirical proportions stabilize around the true probability as the number of trials increases.
+
+```{r}
+runningprop(N=800, pHead = 0.25)
+```
+
+The plot displays:
+
+- the running proportion curve
+- a dotted horizontal reference line at the true probability
+- the first 10 flips as H/T characters
+- the final proportion at the end of the sequence
+
+# Integral of Density
+
+The *integralBayes()* function plots a probability density function using a comb of vertical intervals spaced by *dx*, then overlays a smooth curve. It also computes a numerical approximation of the integral:
+
+$$
+\sum_x dx p(x)
+$$
+
+By default, the function uses a normal density with user‑specified mean and standard deviation.
+
+```{r}
+integralBayes(meanval = 1, sdval = 0.5)
+```
+
+The plot includes:
+- the comb of intervals
+- the smooth density curve
+- annotations for $\mu, \sigma, dx$, and the numerical integral
+
+# Shiny App
+
+The package includes a Shiny application that allows users to dynamically adjust the mean and standard deviation of the normal density and immediately see how the integral visualization changes.
+
+Below is a screenshot of the functional app:
+
+![](/Users/kelseykorb/Desktop/MastersProgram/DSA-5403/Lab1KorbDSA5403/data/IntegralBayes_App.png)
+
+The app provides:
+- sliders for meanval and sdval
+- a live-updating density plot using *integralBayes()*
+- an intuitive interface for exploring how distributional parameters affect shape and area

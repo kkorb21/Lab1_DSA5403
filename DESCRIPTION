@@ -1,0 +1,24 @@
+Package: Lab1KorbDSA5403
+Type: Package
+Title: Interactive Probability App
+Version: 0.1.0
+Authors@R: c(
+    person(
+      "Kelsey", "Korb",
+      email = "kelsey.e.korb-1@ou.edu",
+      role = c("aut", "cre")
+    )
+  )
+Description: Necessary packages and functions to visualize impact of different parameters on probability.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+RoxygenNote: 7.3.2
+Imports:
+  shiny
+Suggests:
+    IntegralOfDensity,
+    RunningProportion,
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
